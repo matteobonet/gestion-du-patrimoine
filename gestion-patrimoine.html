@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Application de gestion patrimoniale - Gérez votre patrimoine, emprunts et budget">
+    <meta name="theme-color" content="#0a0e27">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="💎 Richesse">
+    <title>Matrice de Richesse 💎</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk1hdHJpY2UgZGUgUmljaGVzc2UiLAogICJzaG9ydF9uYW1lIjogIk1hdHJpY2UgUmljaGVzc2UiLAogICJkZXNjcmlwdGlvbiI6ICJHZXN0aW9uIHBhdHJpbW9uaWFsZSBjb21wbMOodGUiLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzBhMGUyNyIsCiAgInRoZW1lX2NvbG9yIjogIiMwYTBlMjciLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyBmaWxsPSclMjMwYTBlMjcnLyUzRSUzQ3RleHQgeD0nNTAlMjUnIHk9JzUwJTI1JyBmb250LXNpemU9JzUwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyUzRSVGMCU5RiU5MiU4RSVDM0M3dGV4dCUzRSUzQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9LAogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyBmaWxsPSclMjMwYTBlMjcnLyUzRSUzQ3RleHQgeD0nNTAlMjUnIHk9JzUwJTI1JyBmb250LXNpemU9JzUwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyUzRSVGMCU5RiU5MiU4RSVDM0M3dGV4dCUzRSUzQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0e27'/%3E%3Ctext x='50%25' y='50%25' font-size='50' text-anchor='middle' dominant-baseline='middle'%3E💎%3C/text%3E%3C/svg%3E">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --gold: #d4af37;
+            --silver: #c0c0c0;
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --text: #ecf0f1;
+            --text-dim: #95a5a6;
+            --bg: #0a0e27;
+            --card-bg: rgba(22, 33, 62, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #1a1a2e 100%);
+            color: var(--text);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(15, 52, 96, 0.15) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding: 10px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) transparent;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .nav-tabs::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 3px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold) 0%, #c5a028 100%);
+            color: var(--primary);
+            border-color: var(--gold);
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .stat-value.positive {
+            color: var(--green);
+        }
+
+        .stat-value.negative {
+            color: var(--red);
+        }
+
+        .stat-value.gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .form-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-section h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(10, 14, 39, 0.5);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--gold) 0%, #c5a028 100%);
+            border: none;
+            border-radius: 8px;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+
+        .list-item {
+            background: rgba(10, 14, 39, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .list-item:hover {
+            border-color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .list-item-content {
+            flex: 1;
+        }
+
+        .list-item-title {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .list-item-detail {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .list-item-value {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-right: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(10, 14, 39, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold) 0%, #ffd700 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: rgba(52, 152, 219, 0.1);
+            border-color: #3498db;
+            color: #5dade2;
+        }
+
+        .alert-success {
+            background: rgba(46, 204, 113, 0.1);
+            border-color: var(--green);
+            color: #58d68d;
+        }
+
+        .alert-warning {
+            background: rgba(241, 196, 15, 0.1);
+            border-color: #f1c40f;
+            color: #f4d03f;
+        }
+
+        .alert-danger {
+            background: rgba(231, 76, 60, 0.1);
+            border-color: var(--red);
+            color: #ec7063;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 25px 15px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                gap: 8px;
+            }
+
+            .tab-btn {
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+
+            .stat-value {
+                font-size: 1.8rem;
+            }
+        }
+
+        .calculator-result {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid var(--gold);
+        }
+
+        .calculator-result h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: var(--text-dim);
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: var(--gold);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💎 MATRICE DE RICHESSE 💎</h1>
+            <p>🚀 Domine tes finances - Penses gros 🚀</p>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="dashboard">🏠 Accueil</button>
+            <button class="tab-btn" data-tab="profil">👤 Profil</button>
+            <button class="tab-btn" data-tab="patrimoine">💰 Patrimoine</button>
+            <button class="tab-btn" data-tab="emprunts">💳 Emprunts</button>
+            <button class="tab-btn" data-tab="budget">📊 Budget</button>
+            <button class="tab-btn" data-tab="fiscalite">🏛️ Fiscalité</button>
+            <button class="tab-btn" data-tab="analyse">🔍 Analyse</button>
+            <button class="tab-btn" data-tab="calculateurs">🧮 Calculateurs</button>
+            <button class="tab-btn" data-tab="assurances">🛡️ Assurances</button>
+        </nav>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <h3>💰 Patrimoine Net</h3>
+                    <div class="stat-value gold" id="net-worth">0 €</div>
+                    <div class="stat-label">Total actifs - passifs</div>
+                </div>
+                <div class="stat-card">
+                    <h3>📈 Taux d'Épargne</h3>
+                    <div class="stat-value" id="savings-rate">0%</div>
+                    <div class="stat-label">Objectif: > 15%</div>
+                </div>
+                <div class="stat-card">
+                    <h3>💵 Épargne Mensuelle</h3>
+                    <div class="stat-value positive" id="monthly-savings">0 €</div>
+                    <div class="stat-label">Revenus - Charges</div>
+                </div>
+                <div class="stat-card">
+                    <h3>⚠️ Taux d'Endettement</h3>
+                    <div class="stat-value" id="debt-ratio">0%</div>
+                    <div class="stat-label">Maximum: 35%</div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>📌 Vue d'Ensemble</h2>
+                <div class="alert alert-info">
+                    <strong>Mode d'emploi:</strong> Remplissez vos informations dans chaque section pour obtenir une analyse complète de votre situation patrimoniale.
+                </div>
+                <div id="dashboard-alerts"></div>
+            </div>
+        </div>
+
+        <!-- PROFIL CLIENT -->
+        <div id="profil" class="tab-content">
+            <div class="form-section">
+                <h2>👤 Données Personnelles</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Situation matrimoniale</label>
+                        <select id="situation-matrimoniale">
+                            <option value="">-- Sélectionner --</option>
+                            <option value="celibataire">Célibataire</option>
+                            <option value="union-libre">Union libre (concubinage)</option>
+                            <option value="pacse">Pacsé(e)</option>
+                            <option value="marie">Marié(e)</option>
+                            <option value="divorce">Divorcé(e)</option>
+                            <option value="veuf">Veuf/Veuve</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Âge</label>
+                        <input type="number" id="age" min="0" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre d'enfants</label>
+                        <input type="number" id="nb-enfants" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Enfants d'un autre lit ?</label>
+                        <select id="enfants-autre-lit">
+                            <option value="non">Non</option>
+                            <option value="oui">Oui</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Parents encore vivants</label>
+                        <select id="parents-vivants">
+                            <option value="aucun">Aucun</option>
+                            <option value="un">Un parent</option>
+                            <option value="deux">Les deux parents</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Frères/Sœurs</label>
+                        <input type="number" id="nb-freres-soeurs" min="0" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section" id="regime-matrimonial-section" style="display: none;">
+                <h2>💍 Régime Matrimonial</h2>
+                <div class="alert alert-info">
+                    <strong>Information :</strong> Le régime matrimonial détermine la répartition des biens entre époux pendant le mariage et en cas de décès.
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Régime matrimonial</label>
+                        <select id="regime-matrimonial">
+                            <option value="">-- Sélectionner --</option>
+                            <option value="communaute-reduite">Communauté réduite aux acquêts (régime légal)</option>
+                            <option value="communaute-universelle">Communauté universelle</option>
+                            <option value="separation-biens">Séparation des biens</option>
+                            <option value="participation-acquets">Participation aux acquêts</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Année de mariage</label>
+                        <input type="number" id="annee-mariage" min="1900" max="2026">
+                    </div>
+                    <div class="form-group">
+                        <label>Donation au dernier vivant (DDV)</label>
+                        <select id="ddv">
+                            <option value="non">Non</option>
+                            <option value="oui">Oui</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="regime-explanation" class="alert alert-info" style="margin-top: 15px;"></div>
+            </div>
+
+            <div class="form-section">
+                <h2>📋 Informations Complémentaires</h2>
+                <div class="form-group">
+                    <label>Passions/Hobbies</label>
+                    <textarea id="hobbies" placeholder="Ex: Sport, voyage, musique..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Projets de vie</label>
+                    <textarea id="projets-vie" placeholder="Ex: Achat immobilier, création d'entreprise..."></textarea>
+                </div>
+                <button class="btn" onclick="saveProfil()">💾 Enregistrer le profil</button>
+            </div>
+
+            <div class="form-section" id="conseils-succession">
+                <h2>💡 Conseils Personnalisés</h2>
+                <div id="conseils-content"></div>
+            </div>
+        </div>
+
+        <!-- PATRIMOINE -->
+        <div id="patrimoine" class="tab-content">
+            <div class="form-section">
+                <h2>💎 Patrimoine Financier</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Comptes courants (€)</label>
+                        <input type="number" id="comptes-courants" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Livret A (€)</label>
+                        <input type="number" id="livret-a" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>LDDS (€)</label>
+                        <input type="number" id="ldds" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>LEP (€)</label>
+                        <input type="number" id="lep" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>PEL (€)</label>
+                        <input type="number" id="pel" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>CEL (€)</label>
+                        <input type="number" id="cel" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>CTO - Compte-Titres (€)</label>
+                        <input type="number" id="cto" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>PEA (€)</label>
+                        <input type="number" id="pea" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Assurance vie (€)</label>
+                        <input type="number" id="assurance-vie" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>PER/PERCO (€)</label>
+                        <input type="number" id="per" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Cryptomonnaies (€)</label>
+                        <input type="number" id="crypto" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>🏠 Patrimoine Immobilier</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Résidence principale (€)</label>
+                        <input type="number" id="residence-principale" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Résidences secondaires (€)</label>
+                        <input type="number" id="residence-secondaire" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Immobilier locatif (€)</label>
+                        <input type="number" id="immo-locatif" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>SCPI (€)</label>
+                        <input type="number" id="scpi" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>🚗 Autres Actifs</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Véhicules (€)</label>
+                        <input type="number" id="vehicules" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Objets de valeur (€)</label>
+                        <input type="number" id="objets-valeur" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="savePatrimoine()">💾 Enregistrer le patrimoine</button>
+        </div>
+
+        <!-- EMPRUNTS -->
+        <div id="emprunts" class="tab-content">
+            <div class="form-section">
+                <h2>💳 Crédits Immobiliers</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Capital restant dû (€)</label>
+                        <input type="number" id="credit-immo-capital" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Mensualité (€)</label>
+                        <input type="number" id="credit-immo-mensualite" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>🚗 Crédits à la Consommation</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Capital restant dû (€)</label>
+                        <input type="number" id="credit-conso-capital" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Mensualité (€)</label>
+                        <input type="number" id="credit-conso-mensualite" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>💳 Autres Dettes</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Dettes diverses (€)</label>
+                        <input type="number" id="autres-dettes" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="saveEmprunts()">💾 Enregistrer les emprunts</button>
+        </div>
+
+        <!-- BUDGET -->
+        <div id="budget" class="tab-content">
+            <div class="form-section">
+                <h2>💰 Revenus Mensuels</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Salaire net principal (€)</label>
+                        <input type="number" id="salaire-principal" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Salaire net conjoint (€)</label>
+                        <input type="number" id="salaire-conjoint" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Primes et bonus (€/mois)</label>
+                        <input type="number" id="primes" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Revenus locatifs (€)</label>
+                        <input type="number" id="revenus-locatifs" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Allocations familiales (€)</label>
+                        <input type="number" id="allocations" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Autres revenus (€)</label>
+                        <input type="number" id="autres-revenus" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>💸 Charges Mensuelles</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Logement (loyer/crédit) (€)</label>
+                        <input type="number" id="charges-logement" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Charges de copropriété (€)</label>
+                        <input type="number" id="charges-copro" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Électricité/Gaz (€)</label>
+                        <input type="number" id="charges-energie" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Eau (€)</label>
+                        <input type="number" id="charges-eau" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Internet/Téléphone (€)</label>
+                        <input type="number" id="charges-internet" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Assurances (€)</label>
+                        <input type="number" id="charges-assurances" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Alimentation (€)</label>
+                        <input type="number" id="charges-alimentation" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Transports (€)</label>
+                        <input type="number" id="charges-transports" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Santé (€)</label>
+                        <input type="number" id="charges-sante" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Loisirs (€)</label>
+                        <input type="number" id="charges-loisirs" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Abonnements divers (€)</label>
+                        <input type="number" id="charges-abonnements" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Autres charges (€)</label>
+                        <input type="number" id="charges-autres" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="saveBudget()">💾 Enregistrer le budget</button>
+        </div>
+
+        <!-- FISCALITE -->
+        <div id="fiscalite" class="tab-content">
+            <div class="form-section">
+                <h2>🏛️ Fiscalité</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Revenu fiscal de référence (€)</label>
+                        <input type="number" id="rfr" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de parts fiscales</label>
+                        <input type="number" id="parts-fiscales" min="1" step="0.5" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Impôt mensuel à la source (€)</label>
+                        <input type="number" id="impot-source" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>📊 Barème Impôt 2025</h2>
+                <div class="alert alert-info">
+                    <strong>Tranches d'imposition (par part):</strong><br>
+                    • Jusqu'à 11 294 € : 0%<br>
+                    • De 11 295 € à 28 797 € : 11%<br>
+                    • De 28 798 € à 82 341 € : 30%<br>
+                    • De 82 342 € à 177 106 € : 41%<br>
+                    • Au-delà de 177 106 € : 45%
+                </div>
+            </div>
+
+            <button class="btn" onclick="saveFiscalite()">💾 Enregistrer</button>
+        </div>
+
+        <!-- ANALYSE -->
+        <div id="analyse" class="tab-content">
+            <div class="form-section">
+                <h2>🔍 Analyse Financière</h2>
+                <div id="analyse-content"></div>
+            </div>
+        </div>
+
+        <!-- CALCULATEURS -->
+        <div id="calculateurs" class="tab-content">
+            <div class="form-section">
+                <h2>🧮 Simulateur d'Emprunt</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Montant emprunté (€)</label>
+                        <input type="number" id="calc-montant" min="0" step="1000" value="200000">
+                    </div>
+                    <div class="form-group">
+                        <label>Taux d'intérêt annuel (%)</label>
+                        <input type="number" id="calc-taux" min="0" step="0.1" value="3.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Durée (années)</label>
+                        <input type="number" id="calc-duree" min="1" max="30" value="20">
+                    </div>
+                    <div class="form-group">
+                        <label>Assurance emprunteur (%)</label>
+                        <input type="number" id="calc-assurance" min="0" step="0.01" value="0.35">
+                    </div>
+                </div>
+                <button class="btn" onclick="calculerEmprunt()">🧮 Calculer</button>
+                <div id="calc-result"></div>
+            </div>
+
+            <div class="form-section">
+                <h2>💰 Calcul d'Intérêts Simples</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Capital (€)</label>
+                        <input type="number" id="interet-capital" min="0" step="0.01" value="10000">
+                    </div>
+                    <div class="form-group">
+                        <label>Taux annuel (%)</label>
+                        <input type="number" id="interet-taux" min="0" step="0.1" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label>Durée (années)</label>
+                        <input type="number" id="interet-duree" min="0" step="0.1" value="1">
+                    </div>
+                </div>
+                <button class="btn" onclick="calculerInterets()">🧮 Calculer</button>
+                <div id="interet-result"></div>
+            </div>
+        </div>
+
+        <!-- ASSURANCES -->
+        <div id="assurances" class="tab-content">
+            <div class="form-section">
+                <h2>🛡️ Assurances</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Assurance habitation (€/an)</label>
+                        <input type="number" id="assurance-habitation" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Assurance automobile (€/an)</label>
+                        <input type="number" id="assurance-auto" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Mutuelle santé (€/mois)</label>
+                        <input type="number" id="mutuelle-sante" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Prévoyance (€/mois)</label>
+                        <input type="number" id="prevoyance" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+                <button class="btn" onclick="saveAssurances()">💾 Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Système de stockage persistant avec localStorage
+        const storage = {
+            get(key) {
+                try {
+                    const data = localStorage.getItem('patrimoine_' + key);
+                    return data ? JSON.parse(data) : null;
+                } catch (e) {
+                    console.error('Erreur de lecture:', e);
+                    return null;
+                }
+            },
+            set(key, value) {
+                try {
+                    localStorage.setItem('patrimoine_' + key, JSON.stringify(value));
+                    console.log('✅ Données sauvegardées:', key);
+                    return true;
+                } catch (e) {
+                    console.error('❌ Erreur de sauvegarde:', e);
+                    alert('Erreur de sauvegarde. Vérifiez que vous avez autorisé le stockage.');
+                    return false;
+                }
+            }
+        };
+
+        // Gestion des onglets
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+                
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+                
+                if (tabId === 'analyse') {
+                    updateAnalyse();
+                }
+            });
+        });
+
+        // Formatage des nombres
+        function formatEuro(number) {
+            return new Intl.NumberFormat('fr-FR', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number);
+        }
+
+        function formatPercent(number) {
+            return number.toFixed(1) + '%';
+        }
+
+        // Gestion de l'affichage du régime matrimonial
+        document.getElementById('situation-matrimoniale').addEventListener('change', function() {
+            const regimeSection = document.getElementById('regime-matrimonial-section');
+            if (this.value === 'marie') {
+                regimeSection.style.display = 'block';
+            } else {
+                regimeSection.style.display = 'none';
+            }
+            updateConseilsSuccession();
+        });
+
+        // Explication des régimes matrimoniaux
+        document.getElementById('regime-matrimonial').addEventListener('change', function() {
+            const explanationDiv = document.getElementById('regime-explanation');
+            const regime = this.value;
+            
+            const explanations = {
+                'communaute-reduite': `
+                    <strong>Communauté réduite aux acquêts (régime légal depuis 1966)</strong><br>
+                    • Les biens acquis AVANT le mariage restent propres à chaque époux<br>
+                    • Les biens acquis PENDANT le mariage sont communs (50/50)<br>
+                    • Les héritages et donations reçus pendant le mariage restent propres<br>
+                    • Régime automatique si pas de contrat de mariage
+                `,
+                'communaute-universelle': `
+                    <strong>Communauté universelle</strong><br>
+                    • TOUS les biens sont communs (même ceux d'avant le mariage)<br>
+                    • Idéal pour les couples sans enfants<br>
+                    • Au 1er décès: pas de succession, tout va au conjoint survivant<br>
+                    • ⚠️ Attention si présence d'enfants: risque d'action en retranchement
+                `,
+                'separation-biens': `
+                    <strong>Séparation des biens</strong><br>
+                    • Chaque époux garde ses biens propres<br>
+                    • Revenus et acquisitions pendant le mariage restent propres<br>
+                    • Biens achetés ensemble: indivision (pas forcément 50/50)<br>
+                    • Souvent choisi par les entrepreneurs ou remariages
+                `,
+                'participation-acquets': `
+                    <strong>Participation aux acquêts (régime hybride)</strong><br>
+                    • Pendant le mariage: fonctionne comme une séparation de biens<br>
+                    • Au décès: tous les biens acquis redeviennent communautaires<br>
+                    • Retour à un régime de communauté réduite aux acquêts
+                `
+            };
+            
+            if (regime && explanations[regime]) {
+                explanationDiv.innerHTML = explanations[regime];
+                explanationDiv.style.display = 'block';
+            } else {
+                explanationDiv.style.display = 'none';
+            }
+            
+            updateConseilsSuccession();
+        });
+
+        // Mise à jour automatique des conseils
+        ['ddv', 'nb-enfants', 'enfants-autre-lit', 'parents-vivants', 'annee-mariage'].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('change', updateConseilsSuccession);
+            }
+        });
+
+        // Générer les conseils personnalisés sur la succession
+        function updateConseilsSuccession() {
+            const situation = document.getElementById('situation-matrimoniale').value;
+            const regime = document.getElementById('regime-matrimonial').value;
+            const ddv = document.getElementById('ddv').value;
+            const nbEnfants = parseInt(document.getElementById('nb-enfants').value) || 0;
+            const enfantsAutreLit = document.getElementById('enfants-autre-lit').value;
+            const parentsVivants = document.getElementById('parents-vivants').value;
+            const anneeMariage = parseInt(document.getElementById('annee-mariage').value) || 0;
+            
+            const conseilsDiv = document.getElementById('conseils-content');
+            let conseils = [];
+            
+            if (situation === 'marie') {
+                // Conseil sur la DDV
+                if (anneeMariage > 0 && anneeMariage < 2001 && ddv === 'non') {
+                    conseils.push({
+                        type: 'danger',
+                        titre: '🚨 URGENT - Donation au Dernier Vivant',
+                        texte: 'Vous vous êtes marié(e) avant 2001 sans DDV. Votre conjoint a des droits limités en cas de décès. Une DDV est fortement recommandée pour le protéger.'
+                    });
+                }
+                
+                if (nbEnfants === 0 && ddv === 'non') {
+                    conseils.push({
+                        type: 'warning',
+                        titre: '⚠️ Protection du conjoint - Couple sans enfants',
+                        texte: 'Sans enfants, une Donation au Dernier Vivant (DDV) est importante. Mieux encore, envisagez la communauté universelle pour que votre conjoint hérite de tout au 1er décès.'
+                    });
+                }
+                
+                if (enfantsAutreLit === 'oui' && ddv === 'non') {
+                    conseils.push({
+                        type: 'danger',
+                        titre: '🚨 Enfant d\'un autre lit détecté',
+                        texte: 'Avec un enfant d\'un autre lit, votre conjoint NE PEUT PAS opter pour l\'usufruit sans DDV. Une Donation au Dernier Vivant est INDISPENSABLE pour protéger votre conjoint survivant.'
+                    });
+                }
+                
+                // Conseils sur le régime matrimonial
+                if (regime === 'communaute-reduite' && nbEnfants === 0) {
+                    conseils.push({
+                        type: 'info',
+                        titre: '💡 Optimisation patrimoniale',
+                        texte: 'Sans enfants, la communauté universelle serait plus protectrice pour votre conjoint. Au 1er décès, tout lui revient automatiquement sans succession.'
+                    });
+                }
+                
+                if (parentsVivants !== 'aucun' && regime === 'communaute-reduite' && nbEnfants === 0) {
+                    conseils.push({
+                        type: 'warning',
+                        titre: '⚠️ Attention aux parents',
+                        texte: 'Vos parents ont droit à 1/4 chacun (soit 50% de votre patrimoine). Votre conjoint se retrouvera en indivision avec eux. La communauté universelle éviterait ce problème.'
+                    });
+                }
+                
+                // Loi TEPA
+                conseils.push({
+                    type: 'success',
+                    titre: '✅ Exonération fiscale (Loi TEPA 2007)',
+                    texte: 'Bonne nouvelle : votre conjoint est totalement exonéré de droits de succession sur son héritage.'
+                });
+                
+            } else if (situation === 'pacse') {
+                conseils.push({
+                    type: 'warning',
+                    titre: '⚠️ PACS - Protection limitée',
+                    texte: 'Un testament au profit de votre partenaire est recommandé. Attention : si vous avez des enfants, leur réserve héréditaire limitera ce que votre partenaire pourra recevoir (contrairement au mariage).'
+                });
+            } else if (situation === 'union-libre') {
+                conseils.push({
+                    type: 'danger',
+                    titre: '🚨 Union libre - Aucune protection',
+                    texte: 'En union libre, votre partenaire n\'a AUCUN droit automatique. Un testament est indispensable si vous voulez le protéger. Attention : fiscalité très lourde (60% de droits de succession).'
+                });
+            }
+            
+            // Conseils généraux
+            if (nbEnfants > 0) {
+                const reserves = {
+                    1: { reserve: '1/2', disponible: '1/2' },
+                    2: { reserve: '2/3', disponible: '1/3' },
+                    3: { reserve: '3/4', disponible: '1/4' }
+                };
+                const reserve = reserves[nbEnfants] || reserves[3];
+                
+                conseils.push({
+                    type: 'info',
+                    titre: '📊 Réserve héréditaire',
+                    texte: `Avec ${nbEnfants} enfant(s), ${reserve.reserve} de votre patrimoine leur est réservé. Vous pouvez disposer librement de ${reserve.disponible} (quotité disponible).`
+                });
+            }
+            
+            // Affichage des conseils
+            if (conseils.length > 0) {
+                conseilsDiv.innerHTML = conseils.map(c => `
+                    <div class="alert alert-${c.type}">
+                        <strong>${c.titre}</strong><br>
+                        ${c.texte}
+                    </div>
+                `).join('');
+            } else {
+                conseilsDiv.innerHTML = '<div class="alert alert-info">Complétez votre profil pour obtenir des conseils personnalisés.</div>';
+            }
+        }
+
+        // Sauvegarde et chargement des données
+        function saveProfil() {
+            const profil = {
+                situationMatrimoniale: document.getElementById('situation-matrimoniale').value,
+                regimeMatrimonial: document.getElementById('regime-matrimonial').value,
+                anneeMariage: parseInt(document.getElementById('annee-mariage').value) || 0,
+                ddv: document.getElementById('ddv').value,
+                nbEnfants: parseInt(document.getElementById('nb-enfants').value) || 0,
+                enfantsAutreLit: document.getElementById('enfants-autre-lit').value,
+                parentsVivants: document.getElementById('parents-vivants').value,
+                nbFreresSoeurs: parseInt(document.getElementById('nb-freres-soeurs').value) || 0,
+                age: parseInt(document.getElementById('age').value) || 0,
+                hobbies: document.getElementById('hobbies').value,
+                projetsVie: document.getElementById('projets-vie').value
+            };
+            
+            storage.set('profil', profil);
+            alert('✅ Profil enregistré avec succès !');
+            updateDashboard();
+        }
+
+        function savePatrimoine() {
+            const patrimoine = {
+                comptesCourants: parseFloat(document.getElementById('comptes-courants').value) || 0,
+                livretA: parseFloat(document.getElementById('livret-a').value) || 0,
+                ldds: parseFloat(document.getElementById('ldds').value) || 0,
+                lep: parseFloat(document.getElementById('lep').value) || 0,
+                pel: parseFloat(document.getElementById('pel').value) || 0,
+                cel: parseFloat(document.getElementById('cel').value) || 0,
+                cto: parseFloat(document.getElementById('cto').value) || 0,
+                pea: parseFloat(document.getElementById('pea').value) || 0,
+                assuranceVie: parseFloat(document.getElementById('assurance-vie').value) || 0,
+                per: parseFloat(document.getElementById('per').value) || 0,
+                crypto: parseFloat(document.getElementById('crypto').value) || 0,
+                residencePrincipale: parseFloat(document.getElementById('residence-principale').value) || 0,
+                residenceSecondaire: parseFloat(document.getElementById('residence-secondaire').value) || 0,
+                immoLocatif: parseFloat(document.getElementById('immo-locatif').value) || 0,
+                scpi: parseFloat(document.getElementById('scpi').value) || 0,
+                vehicules: parseFloat(document.getElementById('vehicules').value) || 0,
+                objetsValeur: parseFloat(document.getElementById('objets-valeur').value) || 0
+            };
+            
+            storage.set('patrimoine', patrimoine);
+            alert('✅ Patrimoine enregistré avec succès !');
+            updateDashboard();
+        }
+
+        function saveEmprunts() {
+            const emprunts = {
+                creditImmoCapital: parseFloat(document.getElementById('credit-immo-capital').value) || 0,
+                creditImmoMensualite: parseFloat(document.getElementById('credit-immo-mensualite').value) || 0,
+                creditConsoCapital: parseFloat(document.getElementById('credit-conso-capital').value) || 0,
+                creditConsoMensualite: parseFloat(document.getElementById('credit-conso-mensualite').value) || 0,
+                autresDettes: parseFloat(document.getElementById('autres-dettes').value) || 0
+            };
+            
+            storage.set('emprunts', emprunts);
+            alert('✅ Emprunts enregistrés avec succès !');
+            updateDashboard();
+        }
+
+        function saveBudget() {
+            const budget = {
+                salairePrincipal: parseFloat(document.getElementById('salaire-principal').value) || 0,
+                salaireConjoint: parseFloat(document.getElementById('salaire-conjoint').value) || 0,
+                primes: parseFloat(document.getElementById('primes').value) || 0,
+                revenusLocatifs: parseFloat(document.getElementById('revenus-locatifs').value) || 0,
+                allocations: parseFloat(document.getElementById('allocations').value) || 0,
+                autresRevenus: parseFloat(document.getElementById('autres-revenus').value) || 0,
+                chargesLogement: parseFloat(document.getElementById('charges-logement').value) || 0,
+                chargesCopro: parseFloat(document.getElementById('charges-copro').value) || 0,
+                chargesEnergie: parseFloat(document.getElementById('charges-energie').value) || 0,
+                chargesEau: parseFloat(document.getElementById('charges-eau').value) || 0,
+                chargesInternet: parseFloat(document.getElementById('charges-internet').value) || 0,
+                chargesAssurances: parseFloat(document.getElementById('charges-assurances').value) || 0,
+                chargesAlimentation: parseFloat(document.getElementById('charges-alimentation').value) || 0,
+                chargesTransports: parseFloat(document.getElementById('charges-transports').value) || 0,
+                chargesSante: parseFloat(document.getElementById('charges-sante').value) || 0,
+                chargesLoisirs: parseFloat(document.getElementById('charges-loisirs').value) || 0,
+                chargesAbonnements: parseFloat(document.getElementById('charges-abonnements').value) || 0,
+                chargesAutres: parseFloat(document.getElementById('charges-autres').value) || 0
+            };
+            
+            storage.set('budget', budget);
+            alert('✅ Budget enregistré avec succès !');
+            updateDashboard();
+        }
+
+        function saveFiscalite() {
+            const fiscalite = {
+                rfr: parseFloat(document.getElementById('rfr').value) || 0,
+                partsFiscales: parseFloat(document.getElementById('parts-fiscales').value) || 1,
+                impotSource: parseFloat(document.getElementById('impot-source').value) || 0
+            };
+            
+            storage.set('fiscalite', fiscalite);
+            alert('✅ Données fiscales enregistrées avec succès !');
+            updateDashboard();
+        }
+
+        function saveAssurances() {
+            const assurances = {
+                habitation: parseFloat(document.getElementById('assurance-habitation').value) || 0,
+                auto: parseFloat(document.getElementById('assurance-auto').value) || 0,
+                mutuelle: parseFloat(document.getElementById('mutuelle-sante').value) || 0,
+                prevoyance: parseFloat(document.getElementById('prevoyance').value) || 0
+            };
+            
+            storage.set('assurances', assurances);
+            alert('✅ Assurances enregistrées avec succès !');
+            updateDashboard();
+        }
+
+        // Calculer les indicateurs
+        function calculateIndicators() {
+            const patrimoine = storage.get('patrimoine') || {};
+            const emprunts = storage.get('emprunts') || {};
+            const budget = storage.get('budget') || {};
+
+            // Total actifs
+            const totalActifs = Object.values(patrimoine).reduce((a, b) => a + b, 0);
+
+            // Total passifs
+            const totalPassifs = (emprunts.creditImmoCapital || 0) + 
+                                (emprunts.creditConsoCapital || 0) + 
+                                (emprunts.autresDettes || 0);
+
+            // Patrimoine net
+            const patrimoineNet = totalActifs - totalPassifs;
+
+            // Revenus mensuels
+            const revenus = (budget.salairePrincipal || 0) + 
+                          (budget.salaireConjoint || 0) + 
+                          (budget.primes || 0) + 
+                          (budget.revenusLocatifs || 0) + 
+                          (budget.allocations || 0) + 
+                          (budget.autresRevenus || 0);
+
+            // Charges mensuelles
+            const charges = (budget.chargesLogement || 0) + 
+                          (budget.chargesCopro || 0) + 
+                          (budget.chargesEnergie || 0) + 
+                          (budget.chargesEau || 0) + 
+                          (budget.chargesInternet || 0) + 
+                          (budget.chargesAssurances || 0) + 
+                          (budget.chargesAlimentation || 0) + 
+                          (budget.chargesTransports || 0) + 
+                          (budget.chargesSante || 0) + 
+                          (budget.chargesLoisirs || 0) + 
+                          (budget.chargesAbonnements || 0) + 
+                          (budget.chargesAutres || 0);
+
+            // Épargne mensuelle
+            const epargneMensuelle = revenus - charges;
+
+            // Taux d'épargne
+            const tauxEpargne = revenus > 0 ? (epargneMensuelle / revenus) * 100 : 0;
+
+            // Mensualités crédits
+            const mensualitesCredits = (emprunts.creditImmoMensualite || 0) + 
+                                      (emprunts.creditConsoMensualite || 0);
+
+            // Taux d'endettement
+            const tauxEndettement = revenus > 0 ? (mensualitesCredits / revenus) * 100 : 0;
+
+            return {
+                patrimoineNet,
+                tauxEpargne,
+                epargneMensuelle,
+                tauxEndettement,
+                revenus,
+                charges,
+                totalActifs,
+                totalPassifs
+            };
+        }
+
+        // Mise à jour du dashboard
+        function updateDashboard() {
+            const indicators = calculateIndicators();
+
+            document.getElementById('net-worth').textContent = formatEuro(indicators.patrimoineNet);
+            document.getElementById('savings-rate').textContent = formatPercent(indicators.tauxEpargne);
+            document.getElementById('monthly-savings').textContent = formatEuro(indicators.epargneMensuelle);
+            document.getElementById('debt-ratio').textContent = formatPercent(indicators.tauxEndettement);
+
+            // Colorer les indicateurs
+            const savingsRateEl = document.getElementById('savings-rate');
+            savingsRateEl.className = 'stat-value ' + (indicators.tauxEpargne >= 15 ? 'positive' : 'negative');
+
+            const debtRatioEl = document.getElementById('debt-ratio');
+            debtRatioEl.className = 'stat-value ' + (indicators.tauxEndettement <= 35 ? 'positive' : 'negative');
+
+            const monthlySavingsEl = document.getElementById('monthly-savings');
+            monthlySavingsEl.className = 'stat-value ' + (indicators.epargneMensuelle >= 0 ? 'positive' : 'negative');
+
+            // Alertes
+            const alertsDiv = document.getElementById('dashboard-alerts');
+            alertsDiv.innerHTML = '';
+
+            if (indicators.tauxEpargne < 15) {
+                alertsDiv.innerHTML += '<div class="alert alert-warning">⚠️ Votre taux d\'épargne est inférieur à 15%. Essayez de réduire vos charges ou d\'augmenter vos revenus.</div>';
+            }
+
+            if (indicators.tauxEndettement > 35) {
+                alertsDiv.innerHTML += '<div class="alert alert-danger">🚨 Votre taux d\'endettement dépasse 35%. Attention au surendettement !</div>';
+            }
+
+            if (indicators.epargneMensuelle < 0) {
+                alertsDiv.innerHTML += '<div class="alert alert-danger">🚨 Votre capacité d\'épargne est négative. Vos charges dépassent vos revenus !</div>';
+            }
+
+            if (indicators.tauxEpargne >= 15 && indicators.tauxEndettement <= 35 && indicators.epargneMensuelle > 0) {
+                alertsDiv.innerHTML += '<div class="alert alert-success">✅ Excellente gestion ! Vos indicateurs sont au vert.</div>';
+            }
+        }
+
+        // Mise à jour de l'analyse
+        function updateAnalyse() {
+            const indicators = calculateIndicators();
+            const patrimoine = storage.get('patrimoine') || {};
+            const profil = storage.get('profil') || {};
+
+            let html = '<div class="dashboard-grid">';
+            html += `<div class="stat-card">
+                        <h3>💰 Patrimoine Net</h3>
+                        <div class="stat-value gold">${formatEuro(indicators.patrimoineNet)}</div>
+                    </div>`;
+            html += `<div class="stat-card">
+                        <h3>💎 Actifs Totaux</h3>
+                        <div class="stat-value">${formatEuro(indicators.totalActifs)}</div>
+                    </div>`;
+            html += `<div class="stat-card">
+                        <h3>💳 Passifs Totaux</h3>
+                        <div class="stat-value negative">${formatEuro(indicators.totalPassifs)}</div>
+                    </div>`;
+            html += `<div class="stat-card">
+                        <h3>📊 Ratio Charges/Revenus</h3>
+                        <div class="stat-value">${formatPercent(indicators.revenus > 0 ? (indicators.charges / indicators.revenus) * 100 : 0)}</div>
+                        <div class="stat-label">Objectif: < 70%</div>
+                    </div>`;
+            html += '</div>';
+
+            // Répartition du patrimoine financier
+            const patrimoineFinancier = (patrimoine.comptesCourants || 0) + 
+                                       (patrimoine.livretA || 0) + 
+                                       (patrimoine.ldds || 0) + 
+                                       (patrimoine.lep || 0) + 
+                                       (patrimoine.pel || 0) + 
+                                       (patrimoine.cel || 0) + 
+                                       (patrimoine.cto || 0) + 
+                                       (patrimoine.pea || 0) + 
+                                       (patrimoine.assuranceVie || 0) + 
+                                       (patrimoine.per || 0) + 
+                                       (patrimoine.crypto || 0);
+
+            const patrimoineImmo = (patrimoine.residencePrincipale || 0) + 
+                                  (patrimoine.residenceSecondaire || 0) + 
+                                  (patrimoine.immoLocatif || 0) + 
+                                  (patrimoine.scpi || 0);
+
+            html += '<div class="form-section"><h2>📊 Répartition du Patrimoine</h2>';
+            
+            if (indicators.totalActifs > 0) {
+                const pctFinancier = (patrimoineFinancier / indicators.totalActifs) * 100;
+                const pctImmo = (patrimoineImmo / indicators.totalActifs) * 100;
+                const pctAutres = ((indicators.totalActifs - patrimoineFinancier - patrimoineImmo) / indicators.totalActifs) * 100;
+
+                html += `<div class="list-item">
+                            <div class="list-item-content">
+                                <div class="list-item-title">💰 Patrimoine Financier</div>
+                                <div class="progress-bar"><div class="progress-fill" style="width: ${pctFinancier}%">${pctFinancier.toFixed(1)}%</div></div>
+                            </div>
+                            <div class="list-item-value">${formatEuro(patrimoineFinancier)}</div>
+                        </div>`;
+
+                html += `<div class="list-item">
+                            <div class="list-item-content">
+                                <div class="list-item-title">🏠 Patrimoine Immobilier</div>
+                                <div class="progress-bar"><div class="progress-fill" style="width: ${pctImmo}%">${pctImmo.toFixed(1)}%</div></div>
+                            </div>
+                            <div class="list-item-value">${formatEuro(patrimoineImmo)}</div>
+                        </div>`;
+
+                html += `<div class="list-item">
+                            <div class="list-item-content">
+                                <div class="list-item-title">🚗 Autres Actifs</div>
+                                <div class="progress-bar"><div class="progress-fill" style="width: ${pctAutres}%">${pctAutres.toFixed(1)}%</div></div>
+                            </div>
+                            <div class="list-item-value">${formatEuro(indicators.totalActifs - patrimoineFinancier - patrimoineImmo)}</div>
+                        </div>`;
+            } else {
+                html += '<div class="alert alert-info">Aucun actif enregistré. Commencez par remplir votre patrimoine.</div>';
+            }
+
+            html += '</div>';
+
+            // Recommandations
+            html += '<div class="form-section"><h2>💡 Recommandations</h2>';
+            
+            if (indicators.tauxEpargne < 10) {
+                html += '<div class="alert alert-danger">🚨 <strong>Urgent:</strong> Votre taux d\'épargne est très faible. Revoyez votre budget pour identifier des économies possibles.</div>';
+            } else if (indicators.tauxEpargne < 15) {
+                html += '<div class="alert alert-warning">⚠️ <strong>Attention:</strong> Augmentez votre taux d\'épargne à 15% minimum pour sécuriser votre avenir.</div>';
+            } else if (indicators.tauxEpargne >= 20) {
+                html += '<div class="alert alert-success">✅ <strong>Excellent:</strong> Votre taux d\'épargne est très bon ! Continuez ainsi.</div>';
+            }
+
+            if (patrimoineFinancier < indicators.charges * 3) {
+                html += '<div class="alert alert-warning">⚠️ <strong>Épargne de précaution:</strong> Constituez une réserve équivalente à 3-6 mois de charges (soit ' + formatEuro(indicators.charges * 3) + ' à ' + formatEuro(indicators.charges * 6) + ').</div>';
+            }
+
+            if (indicators.tauxEndettement > 33) {
+                html += '<div class="alert alert-danger">🚨 <strong>Endettement élevé:</strong> Votre taux d\'endettement dépasse la limite recommandée. Évitez de nouveaux crédits.</div>';
+            }
+
+            const age = profil.age || 0;
+            if (age > 0 && age < 40 && (patrimoine.pea || 0) === 0) {
+                html += '<div class="alert alert-info">💡 <strong>Conseil:</strong> Pensez à ouvrir un PEA pour investir en bourse avec une fiscalité avantageuse.</div>';
+            }
+            
+            // Conseils basés sur la situation matrimoniale
+            const situationMatrimoniale = profil.situationMatrimoniale || '';
+            const nbEnfants = profil.nbEnfants || 0;
+            
+            if (situationMatrimoniale === 'marie') {
+                const anneeMariage = profil.anneeMariage || 0;
+                const ddv = profil.ddv || 'non';
+                const regimeMatrimonial = profil.regimeMatrimonial || '';
+                
+                if (anneeMariage > 0 && anneeMariage < 2001 && ddv === 'non') {
+                    html += '<div class="alert alert-danger">🚨 <strong>URGENT - Protection du conjoint:</strong> Marié(e) avant 2001 sans Donation au Dernier Vivant. Consultez un notaire rapidement pour protéger votre conjoint !</div>';
+                }
+                
+                if (nbEnfants === 0 && regimeMatrimonial === 'communaute-reduite') {
+                    html += '<div class="alert alert-warning">💡 <strong>Optimisation:</strong> Sans enfants, pensez à la communauté universelle pour que tout revienne automatiquement au conjoint survivant.</div>';
+                }
+                
+                if (profil.enfantsAutreLit === 'oui' && ddv === 'non') {
+                    html += '<div class="alert alert-danger">🚨 <strong>Enfant d\'un autre lit:</strong> Votre conjoint ne pourra PAS opter pour l\'usufruit sans DDV. Prenez rendez-vous chez le notaire !</div>';
+                }
+            }
+            
+            if (situationMatrimoniale === 'union-libre') {
+                html += '<div class="alert alert-danger">🚨 <strong>Union libre:</strong> Votre partenaire n\'a AUCUN droit. Faites un testament et pensez à vous marier ou vous pacser pour le protéger.</div>';
+            }
+            
+            if (situationMatrimoniale === 'pacse' && nbEnfants > 0) {
+                html += '<div class="alert alert-warning">⚠️ <strong>PACS avec enfants:</strong> Un testament est important mais la réserve héréditaire des enfants limitera ce que votre partenaire pourra recevoir. Le mariage offre une meilleure protection.</div>';
+            }
+
+            html += '</div>';
+
+            document.getElementById('analyse-content').innerHTML = html;
+        }
+
+        // Calculateurs
+        function calculerEmprunt() {
+            const montant = parseFloat(document.getElementById('calc-montant').value) || 0;
+            const tauxAnnuel = parseFloat(document.getElementById('calc-taux').value) || 0;
+            const dureeAnnees = parseInt(document.getElementById('calc-duree').value) || 0;
+            const tauxAssurance = parseFloat(document.getElementById('calc-assurance').value) || 0;
+
+            if (montant === 0 || dureeAnnees === 0) {
+                alert('Veuillez remplir tous les champs');
+                return;
+            }
+
+            const tauxMensuel = tauxAnnuel / 100 / 12;
+            const nbMensualites = dureeAnnees * 12;
+            
+            // Mensualité hors assurance
+            const mensualite = tauxMensuel === 0 ? 
+                montant / nbMensualites : 
+                montant * tauxMensuel / (1 - Math.pow(1 + tauxMensuel, -nbMensualites));
+
+            // Assurance mensuelle
+            const assuranceMensuelle = montant * (tauxAssurance / 100) / 12;
+
+            // Mensualité totale
+            const mensualiteTotale = mensualite + assuranceMensuelle;
+
+            // Coût total
+            const coutTotal = mensualiteTotale * nbMensualites;
+            const interets = coutTotal - montant;
+
+            const resultDiv = document.getElementById('calc-result');
+            resultDiv.innerHTML = `
+                <div class="calculator-result">
+                    <h3>📊 Résultats du Calcul</h3>
+                    <div class="result-item">
+                        <span class="result-label">Mensualité (hors assurance):</span>
+                        <span class="result-value">${formatEuro(mensualite)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Assurance mensuelle:</span>
+                        <span class="result-value">${formatEuro(assuranceMensuelle)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label"><strong>MENSUALITÉ TOTALE:</strong></span>
+                        <span class="result-value"><strong>${formatEuro(mensualiteTotale)}</strong></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Coût total du crédit:</span>
+                        <span class="result-value">${formatEuro(coutTotal)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Dont intérêts:</span>
+                        <span class="result-value">${formatEuro(interets)}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculerInterets() {
+            const capital = parseFloat(document.getElementById('interet-capital').value) || 0;
+            const taux = parseFloat(document.getElementById('interet-taux').value) || 0;
+            const duree = parseFloat(document.getElementById('interet-duree').value) || 0;
+
+            if (capital === 0 || duree === 0) {
+                alert('Veuillez remplir tous les champs');
+                return;
+            }
+
+            const interets = capital * (taux / 100) * duree;
+            const total = capital + interets;
+
+            const resultDiv = document.getElementById('interet-result');
+            resultDiv.innerHTML = `
+                <div class="calculator-result">
+                    <h3>📊 Résultats du Calcul</h3>
+                    <div class="result-item">
+                        <span class="result-label">Capital initial:</span>
+                        <span class="result-value">${formatEuro(capital)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Intérêts gagnés:</span>
+                        <span class="result-value">${formatEuro(interets)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label"><strong>TOTAL:</strong></span>
+                        <span class="result-value"><strong>${formatEuro(total)}</strong></span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Chargement initial des données
+        function loadAllData() {
+            const profil = storage.get('profil');
+            const patrimoine = storage.get('patrimoine');
+            const emprunts = storage.get('emprunts');
+            const budget = storage.get('budget');
+            const fiscalite = storage.get('fiscalite');
+            const assurances = storage.get('assurances');
+
+            // Charger le profil
+            if (profil) {
+                document.getElementById('situation-matrimoniale').value = profil.situationMatrimoniale || '';
+                document.getElementById('regime-matrimonial').value = profil.regimeMatrimonial || '';
+                document.getElementById('annee-mariage').value = profil.anneeMariage || '';
+                document.getElementById('ddv').value = profil.ddv || 'non';
+                document.getElementById('nb-enfants').value = profil.nbEnfants || 0;
+                document.getElementById('enfants-autre-lit').value = profil.enfantsAutreLit || 'non';
+                document.getElementById('parents-vivants').value = profil.parentsVivants || 'aucun';
+                document.getElementById('nb-freres-soeurs').value = profil.nbFreresSoeurs || 0;
+                document.getElementById('age').value = profil.age || 0;
+                document.getElementById('hobbies').value = profil.hobbies || '';
+                document.getElementById('projets-vie').value = profil.projetsVie || '';
+                
+                // Afficher la section régime matrimonial si marié
+                if (profil.situationMatrimoniale === 'marie') {
+                    document.getElementById('regime-matrimonial-section').style.display = 'block';
+                }
+                
+                // Mettre à jour les conseils
+                updateConseilsSuccession();
+            }
+
+            // Charger le patrimoine
+            if (patrimoine) {
+                document.getElementById('comptes-courants').value = patrimoine.comptesCourants || 0;
+                document.getElementById('livret-a').value = patrimoine.livretA || 0;
+                document.getElementById('ldds').value = patrimoine.ldds || 0;
+                document.getElementById('lep').value = patrimoine.lep || 0;
+                document.getElementById('pel').value = patrimoine.pel || 0;
+                document.getElementById('cel').value = patrimoine.cel || 0;
+                document.getElementById('cto').value = patrimoine.cto || 0;
+                document.getElementById('pea').value = patrimoine.pea || 0;
+                document.getElementById('assurance-vie').value = patrimoine.assuranceVie || 0;
+                document.getElementById('per').value = patrimoine.per || 0;
+                document.getElementById('crypto').value = patrimoine.crypto || 0;
+                document.getElementById('residence-principale').value = patrimoine.residencePrincipale || 0;
+                document.getElementById('residence-secondaire').value = patrimoine.residenceSecondaire || 0;
+                document.getElementById('immo-locatif').value = patrimoine.immoLocatif || 0;
+                document.getElementById('scpi').value = patrimoine.scpi || 0;
+                document.getElementById('vehicules').value = patrimoine.vehicules || 0;
+                document.getElementById('objets-valeur').value = patrimoine.objetsValeur || 0;
+            }
+
+            // Charger les emprunts
+            if (emprunts) {
+                document.getElementById('credit-immo-capital').value = emprunts.creditImmoCapital || 0;
+                document.getElementById('credit-immo-mensualite').value = emprunts.creditImmoMensualite || 0;
+                document.getElementById('credit-conso-capital').value = emprunts.creditConsoCapital || 0;
+                document.getElementById('credit-conso-mensualite').value = emprunts.creditConsoMensualite || 0;
+                document.getElementById('autres-dettes').value = emprunts.autresDettes || 0;
+            }
+
+            // Charger le budget
+            if (budget) {
+                document.getElementById('salaire-principal').value = budget.salairePrincipal || 0;
+                document.getElementById('salaire-conjoint').value = budget.salaireConjoint || 0;
+                document.getElementById('primes').value = budget.primes || 0;
+                document.getElementById('revenus-locatifs').value = budget.revenusLocatifs || 0;
+                document.getElementById('allocations').value = budget.allocations || 0;
+                document.getElementById('autres-revenus').value = budget.autresRevenus || 0;
+                document.getElementById('charges-logement').value = budget.chargesLogement || 0;
+                document.getElementById('charges-copro').value = budget.chargesCopro || 0;
+                document.getElementById('charges-energie').value = budget.chargesEnergie || 0;
+                document.getElementById('charges-eau').value = budget.chargesEau || 0;
+                document.getElementById('charges-internet').value = budget.chargesInternet || 0;
+                document.getElementById('charges-assurances').value = budget.chargesAssurances || 0;
+                document.getElementById('charges-alimentation').value = budget.chargesAlimentation || 0;
+                document.getElementById('charges-transports').value = budget.chargesTransports || 0;
+                document.getElementById('charges-sante').value = budget.chargesSante || 0;
+                document.getElementById('charges-loisirs').value = budget.chargesLoisirs || 0;
+                document.getElementById('charges-abonnements').value = budget.chargesAbonnements || 0;
+                document.getElementById('charges-autres').value = budget.chargesAutres || 0;
+            }
+
+            // Charger la fiscalité
+            if (fiscalite) {
+                document.getElementById('rfr').value = fiscalite.rfr || 0;
+                document.getElementById('parts-fiscales').value = fiscalite.partsFiscales || 1;
+                document.getElementById('impot-source').value = fiscalite.impotSource || 0;
+            }
+
+            // Charger les assurances
+            if (assurances) {
+                document.getElementById('assurance-habitation').value = assurances.habitation || 0;
+                document.getElementById('assurance-auto').value = assurances.auto || 0;
+                document.getElementById('mutuelle-sante').value = assurances.mutuelle || 0;
+                document.getElementById('prevoyance').value = assurances.prevoyance || 0;
+            }
+
+            // Mettre à jour le dashboard
+            updateDashboard();
+        }
+
+        // Initialisation
+        window.addEventListener('load', () => {
+            loadAllData();
+            
+            // Message d'aide pour l'installation
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isAndroid = /Android/.test(navigator.userAgent);
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            
+            if ((isIOS || isAndroid) && !isStandalone) {
+                setTimeout(() => {
+                    const helpDiv = document.createElement('div');
+                    helpDiv.className = 'alert alert-info';
+                    helpDiv.style.cssText = 'position: fixed; bottom: 20px; left: 20px; right: 20px; z-index: 9999;';
+                    
+                    if (isIOS) {
+                        helpDiv.innerHTML = `
+                            <strong>💡 Astuce iPhone</strong><br>
+                            Pour un accès rapide : Appuyez sur <strong>Partager</strong> (□↑) puis <strong>"Sur l'écran d'accueil"</strong>
+                        `;
+                    } else if (isAndroid) {
+                        helpDiv.innerHTML = `
+                            <strong>💡 Astuce Android</strong><br>
+                            Pour un accès rapide : Menu (⋮) → <strong>"Ajouter à l'écran d'accueil"</strong>
+                        `;
+                    }
+                    
+                    helpDiv.onclick = () => helpDiv.remove();
+                    document.body.appendChild(helpDiv);
+                    
+                    setTimeout(() => helpDiv.remove(), 8000);
+                }, 2000);
+            }
+        });
+
+        // Auto-sauvegarde lors des changements
+        document.querySelectorAll('input, select, textarea').forEach(input => {
+            input.addEventListener('input', () => {
+                // Sauvegarder automatiquement après 500ms d'inactivité
+                clearTimeout(window.autoSaveTimeout);
+                window.autoSaveTimeout = setTimeout(() => {
+                    autoSaveData();
+                }, 500);
+            });
+        });
+
+        // Fonction d'auto-sauvegarde intelligente
+        function autoSaveData() {
+            // Déterminer quelle section sauvegarder selon le champ modifié
+            const activeTab = document.querySelector('.tab-content.active');
+            
+            if (activeTab) {
+                const tabId = activeTab.id;
+                
+                try {
+                    if (tabId === 'profil') {
+                        const profil = {
+                            situationMatrimoniale: document.getElementById('situation-matrimoniale').value,
+                            nbEnfants: parseInt(document.getElementById('nb-enfants').value) || 0,
+                            nbFreresSoeurs: parseInt(document.getElementById('nb-freres-soeurs').value) || 0,
+                            age: parseInt(document.getElementById('age').value) || 0,
+                            hobbies: document.getElementById('hobbies').value,
+                            projetsVie: document.getElementById('projets-vie').value
+                        };
+                        storage.set('profil', profil);
+                    }
+                    
+                    if (tabId === 'patrimoine') {
+                        const patrimoine = {
+                            comptesCourants: parseFloat(document.getElementById('comptes-courants').value) || 0,
+                            livretA: parseFloat(document.getElementById('livret-a').value) || 0,
+                            ldds: parseFloat(document.getElementById('ldds').value) || 0,
+                            lep: parseFloat(document.getElementById('lep').value) || 0,
+                            pel: parseFloat(document.getElementById('pel').value) || 0,
+                            cel: parseFloat(document.getElementById('cel').value) || 0,
+                            cto: parseFloat(document.getElementById('cto').value) || 0,
+                            pea: parseFloat(document.getElementById('pea').value) || 0,
+                            assuranceVie: parseFloat(document.getElementById('assurance-vie').value) || 0,
+                            per: parseFloat(document.getElementById('per').value) || 0,
+                            crypto: parseFloat(document.getElementById('crypto').value) || 0,
+                            residencePrincipale: parseFloat(document.getElementById('residence-principale').value) || 0,
+                            residenceSecondaire: parseFloat(document.getElementById('residence-secondaire').value) || 0,
+                            immoLocatif: parseFloat(document.getElementById('immo-locatif').value) || 0,
+                            scpi: parseFloat(document.getElementById('scpi').value) || 0,
+                            vehicules: parseFloat(document.getElementById('vehicules').value) || 0,
+                            objetsValeur: parseFloat(document.getElementById('objets-valeur').value) || 0
+                        };
+                        storage.set('patrimoine', patrimoine);
+                    }
+                    
+                    if (tabId === 'emprunts') {
+                        const emprunts = {
+                            creditImmoCapital: parseFloat(document.getElementById('credit-immo-capital').value) || 0,
+                            creditImmoMensualite: parseFloat(document.getElementById('credit-immo-mensualite').value) || 0,
+                            creditConsoCapital: parseFloat(document.getElementById('credit-conso-capital').value) || 0,
+                            creditConsoMensualite: parseFloat(document.getElementById('credit-conso-mensualite').value) || 0,
+                            autresDettes: parseFloat(document.getElementById('autres-dettes').value) || 0
+                        };
+                        storage.set('emprunts', emprunts);
+                    }
+                    
+                    if (tabId === 'budget') {
+                        const budget = {
+                            salairePrincipal: parseFloat(document.getElementById('salaire-principal').value) || 0,
+                            salaireConjoint: parseFloat(document.getElementById('salaire-conjoint').value) || 0,
+                            primes: parseFloat(document.getElementById('primes').value) || 0,
+                            revenusLocatifs: parseFloat(document.getElementById('revenus-locatifs').value) || 0,
+                            allocations: parseFloat(document.getElementById('allocations').value) || 0,
+                            autresRevenus: parseFloat(document.getElementById('autres-revenus').value) || 0,
+                            chargesLogement: parseFloat(document.getElementById('charges-logement').value) || 0,
+                            chargesCopro: parseFloat(document.getElementById('charges-copro').value) || 0,
+                            chargesEnergie: parseFloat(document.getElementById('charges-energie').value) || 0,
+                            chargesEau: parseFloat(document.getElementById('charges-eau').value) || 0,
+                            chargesInternet: parseFloat(document.getElementById('charges-internet').value) || 0,
+                            chargesAssurances: parseFloat(document.getElementById('charges-assurances').value) || 0,
+                            chargesAlimentation: parseFloat(document.getElementById('charges-alimentation').value) || 0,
+                            chargesTransports: parseFloat(document.getElementById('charges-transports').value) || 0,
+                            chargesSante: parseFloat(document.getElementById('charges-sante').value) || 0,
+                            chargesLoisirs: parseFloat(document.getElementById('charges-loisirs').value) || 0,
+                            chargesAbonnements: parseFloat(document.getElementById('charges-abonnements').value) || 0,
+                            chargesAutres: parseFloat(document.getElementById('charges-autres').value) || 0
+                        };
+                        storage.set('budget', budget);
+                    }
+                    
+                    if (tabId === 'fiscalite') {
+                        const fiscalite = {
+                            rfr: parseFloat(document.getElementById('rfr').value) || 0,
+                            partsFiscales: parseFloat(document.getElementById('parts-fiscales').value) || 1,
+                            impotSource: parseFloat(document.getElementById('impot-source').value) || 0
+                        };
+                        storage.set('fiscalite', fiscalite);
+                    }
+                    
+                    if (tabId === 'assurances') {
+                        const assurances = {
+                            habitation: parseFloat(document.getElementById('assurance-habitation').value) || 0,
+                            auto: parseFloat(document.getElementById('assurance-auto').value) || 0,
+                            mutuelle: parseFloat(document.getElementById('mutuelle-sante').value) || 0,
+                            prevoyance: parseFloat(document.getElementById('prevoyance').value) || 0
+                        };
+                        storage.set('assurances', assurances);
+                    }
+                    
+                    // Mettre à jour le dashboard en temps réel
+                    updateDashboard();
+                    
+                } catch (error) {
+                    console.error('Erreur d\'auto-sauvegarde:', error);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
